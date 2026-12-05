@@ -59,11 +59,11 @@ const renderDashboard = () => { dashboardTitle.textContent = activeTab; renderSi
 const openPublic = () => { authenticated = false; dashboard.classList.add('hidden'); publicSite.classList.remove('hidden'); nav.classList.remove('hidden'); window.location.hash = 'home'; };
 const selectServer = (serverId) => { activeServer = servers.find((server) => server.id === serverId) || servers[0]; activeTab = 'Bot Hub'; renderDashboard(); showToast(`Now managing ${activeServer.name}`); };
 const bindActions = () => {
-  document.querySelectorAll('[data-action]').forEach((element) => element.addEventListener('click', () => {
+  document.querySelectorAll('[data-action]').forEach((element) => element.addEventListener('click', (event) => {
     const action = element.dataset.action;
-    if (action === 'login') login();
+    if (action === 'login') { event.preventDefault(); login(); }
     else if (action === 'invite') { if (!currentBotState(element.dataset.bot)) { activeServer.bots.push(element.dataset.bot); renderDashboard(); showToast(`${element.dataset.bot} added to ${activeServer.name}`); } }
-    else if (action === 'dashboard') authenticated ? enterDashboard() : login();
+    else if (action === 'dashboard') { event.preventDefault(); authenticated ? enterDashboard() : login(); }
     else if (action === 'add-bot') openModal('Add a bot', '<p>Add your bot details and choose a permission preset. Bot artwork can be added later from the bot asset field.</p><input class="mock-input" placeholder="Bot name" /><input class="mock-input" placeholder="Client ID" />', 'Add to workspace', () => showToast('Bot saved to your workspace.'));
     else if (action === 'invite-all') openModal('Invite all bots', `<p>AUREX will guide you through each missing bot for ${activeServer.name}, then confirm when it joins.</p>`, 'Start wizard', () => { bots.filter((bot) => !currentBotState(bot.name)).forEach((bot) => activeServer.bots.push(bot.name)); renderDashboard(); showToast('All selected bots marked as added.'); });
     else if (action === 'configure') openModal(`Configure ${element.dataset.bot}`, `<p>${element.dataset.bot} is installed in ${activeServer.name}. Its settings, roles, channels, and bot-specific controls will appear here.</p>`, 'Open configuration');
@@ -79,7 +79,4 @@ document.querySelector('.modal-close')?.addEventListener('click', closeModal);
 document.querySelectorAll('a[href="#dashboard"]').forEach((element) => element.addEventListener('click', (event) => { event.preventDefault(); authenticated ? enterDashboard() : login(); }));
 document.querySelector('.mobile-menu-button')?.addEventListener('click', () => { const open = nav.classList.toggle('nav-open'); const mobileLinks = document.querySelector('.public-links') || document.querySelector('.nav-links'); if (mobileLinks) mobileLinks.style.display = open ? 'flex' : ''; });
 document.querySelector('.drawer-button')?.addEventListener('click', () => dashboard.classList.toggle('drawer-open'));
-document.querySelectorAll('[data-action="login"]').forEach((element) => element.addEventListener('click', login));
-document.querySelectorAll('[data-action="dashboard"]').forEach((element) => element.addEventListener('click', () => authenticated ? enterDashboard() : login()));
-document.querySelectorAll('[data-action="add-bot"]').forEach((element) => element.addEventListener('click', () => openModal('Add a bot', '<p>Add your bot details and choose a permission preset.</p>', 'Add to workspace')));
 bindActions();
