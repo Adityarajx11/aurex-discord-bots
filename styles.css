@@ -2290,6 +2290,16 @@ body {
   background-image: none !important;
 }
 
+.module-story-stage,
+.module-story-stage::before,
+.story-panels,
+.story-panel {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
 @media (min-width: 768px) and (max-width: 1100px) {
   .module-story-heading {
     top: clamp(66px, 8vh, 84px);
