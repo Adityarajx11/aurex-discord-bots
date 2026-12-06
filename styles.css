@@ -2261,3 +2261,58 @@ p,
   #bot-suite-marquee { margin-inline: 18px; }
   .reviews-gallery-note { margin: -20px auto 56px; }
 }
+
+/* Preview polish: merge the closing surfaces into the ambient page field. */
+html,
+body {
+  background: #050505 !important;
+}
+
+#wayglim-root {
+  opacity: 0;
+  animation: aurexBackgroundReveal .55s ease-out .16s forwards;
+}
+
+@keyframes aurexBackgroundReveal {
+  to { opacity: 1; }
+}
+
+.site-footer,
+.footer-main,
+.footer-bottom {
+  background: transparent !important;
+}
+
+.story-editorial {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .module-story-heading {
+    top: clamp(66px, 8vh, 84px);
+  }
+
+  .story-panels {
+    width: min(900px, calc(100% - 160px));
+    transform: translate(-50%, -40%);
+  }
+
+  .story-panel-layout {
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    gap: clamp(24px, 4vw, 46px);
+  }
+
+  .story-module-title {
+    font-size: clamp(66px, 8.2vw, 96px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #wayglim-root {
+    opacity: 1;
+    animation: none;
+  }
+}
