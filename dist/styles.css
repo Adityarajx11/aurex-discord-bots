@@ -1,3 +1,12 @@
+@font-face { font-family: "Clash Display"; src: url("/fonts/clash-display.woff2") format("woff2"); font-display: swap; font-style: normal; font-weight: 600; }
+@font-face { font-family: "Satoshi"; src: url("/fonts/satoshi-400.woff2") format("woff2"); font-display: swap; font-style: normal; font-weight: 400; }
+@font-face { font-family: "Satoshi"; src: url("/fonts/satoshi-500.woff2") format("woff2"); font-display: swap; font-style: normal; font-weight: 500; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-mono-400.woff2") format("woff2"); font-display: swap; font-style: normal; font-weight: 400; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-mono-500.woff2") format("woff2"); font-display: swap; font-style: normal; font-weight: 500; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-mono-600.woff2") format("woff2"); font-display: swap; font-style: normal; font-weight: 600; }
+@font-face { font-family: "Instrument Serif"; src: url("/fonts/instrument-serif-regular.woff2") format("woff2"); font-display: swap; font-style: normal; font-weight: 400; }
+@font-face { font-family: "Instrument Serif"; src: url("/fonts/instrument-serif-italic.woff2") format("woff2"); font-display: swap; font-style: italic; font-weight: 400; }
+
 
 :root {
   --bg: #050505;
@@ -11,9 +20,9 @@
   --signal: #5CE1E6;
   --surface: #0B0D12;
   --font-display: "Clash Display", system-ui, sans-serif;
-  --font-sans: "General Sans", system-ui, sans-serif;
+  --font-sans: "Satoshi", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-script: "Clash Display", system-ui, sans-serif;
+  --font-script: "Instrument Serif", Georgia, serif;
   --nav-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
 }
 
@@ -697,7 +706,7 @@ button,
 .hero-title { letter-spacing: -.04em; word-spacing: .08em; line-height: .98; }
 
 /* preview-redesign: fixed ambient fluid, bold display typography, and pinned module story */
-:root { --bg: #050505; --text: #FFFFFF; --muted: #A7ADBA; --surface: #0B0D12; --signal: #5CE1E6; --font-display: "Clash Display", system-ui, sans-serif; --font-sans: "General Sans", system-ui, sans-serif; --font-mono: "JetBrains Mono", ui-monospace, monospace; --font-script: "Clash Display", system-ui, sans-serif; }
+:root { --bg: #050505; --text: #FFFFFF; --muted: #A7ADBA; --surface: #0B0D12; --signal: #5CE1E6; --font-display: "Clash Display", system-ui, sans-serif; --font-sans: "Satoshi", system-ui, sans-serif; --font-mono: "JetBrains Mono", ui-monospace, monospace; --font-script: "Instrument Serif", Georgia, serif; }
 html { scroll-behavior: smooth; }
 body { background: #050505; color: #D9DCE3; font-size: 17px; line-height: 1.6; font-family: var(--font-sans); }
 .page-shell { z-index: 1; isolation: isolate; overflow: visible; }
@@ -842,9 +851,9 @@ h1, h2, h3, .hero-title { font-family: var(--font-display); font-weight: 600; le
   --muted: #A7ADBA;
   --signal: #5CE1E6;
   --font-display: "Clash Display", system-ui, sans-serif;
-  --font-sans: "General Sans", system-ui, sans-serif;
+  --font-sans: "Satoshi", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-script: "Clash Display", system-ui, sans-serif;
+  --font-script: "Instrument Serif", Georgia, serif;
 }
 body { background-color: #050505; color: #D9DCE3; font-size: 17px; line-height: 1.6; font-family: var(--font-sans); }
 h1, h2, h3, .hero-title,
@@ -1622,8 +1631,8 @@ section[id], footer[id] { scroll-margin-top: 84px; }
   --text: #FFFFFF;
   --muted: #A7ADBA;
   --font-display: "Clash Display", system-ui, sans-serif;
-  --font-sans: "General Sans", system-ui, sans-serif;
-  --font-script: "Clash Display", system-ui, sans-serif;
+  --font-sans: "Satoshi", system-ui, sans-serif;
+  --font-script: "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 html { color: #D9DCE3; font-size: 17px; line-height: 1.6; font-family: var(--font-sans); }
@@ -1637,7 +1646,7 @@ h1, h2, h3, h4,
   font-family: var(--font-display) !important;
   font-weight: 600 !important;
 }
-.hero-title .script-accent { font-family: var(--font-display) !important; }
+.hero-title .script-accent { font-family: var(--font-script) !important; }
 p,
 .why-card p,
 .hero-copy, .story-module-copy, .founder-note-copy p, .compare-heading > p,
@@ -1703,13 +1712,14 @@ p,
 .page-shell .why-copy h2,
 .page-shell .connect-section h2 {
   letter-spacing: -0.02em !important;
-  word-spacing: 0.12em !important;
+  word-spacing: 0.08em !important;
 }
 
 .page-shell .script-accent,
 .page-shell .story-script,
 .page-shell .headline-line-accent {
   color: var(--aurex-accent) !important;
+  font-family: var(--font-script) !important;
   text-shadow: none !important;
 }
 

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node server.js",
-    "build": "rm -rf dist && mkdir -p dist/assets && cp index.html styles.css script.js main.js public/manus-routes.json public/favicon.svg public/reviews-gallery.js dist/ && cp -R public/assets/. dist/assets/",
+    "build": "rm -rf dist && mkdir -p dist/assets dist/fonts && cp index.html styles.css script.js main.js public/manus-routes.json public/favicon.svg public/reviews-gallery.js dist/ && cp -R public/assets/. dist/assets/ && cp -R public/fonts/. dist/fonts/",
     "lint": "node --check server.js && node --check script.js"
   }
 }
