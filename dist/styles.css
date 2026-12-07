@@ -2414,3 +2414,6 @@ body {
   #bot-suite-marquee .ag-display .ag-track { animation: none !important; width: auto; flex-wrap: wrap; justify-content: center; gap: 18px; }
   #bot-suite-marquee .ag-display .ag-dup { display: none; }
 }
+
+/* Keep decorative SVG definitions out of normal document flow. */
+.svg-defs { display: none !important; }
