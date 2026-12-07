@@ -73,7 +73,6 @@ export default function ReviewsGallery({
   const wrapRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const centerRef = useRef<HTMLDivElement>(null);
-  const ctrRef = useRef<HTMLDivElement>(null);
   const fillRef = useRef<HTMLElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -141,10 +140,9 @@ export default function ReviewsGallery({
 
       // Center text rises in sync with the first cards, then softly leaves.
       const rise = clamp(sp / 0.12, 0, 1);
-      const out = clamp((sp - 0.9) / 0.1, 0, 1);
       center.style.transform = `translateY(${((1 - rise) * 60).toFixed(1)}px) scale(${(0.96 + 0.04 * rise).toFixed(3)})`;
-      center.style.opacity = ((0.3 + 0.7 * rise) * (1 - out)).toFixed(3);
-      center.style.filter = reduced ? "none" : `blur(${(out * 8).toFixed(1)}px)`;
+      center.style.opacity = (0.3 + 0.7 * rise).toFixed(3);
+      center.style.filter = "none";
 
       wordRefs.current.forEach((w, k) => {
         if (!w) return;
@@ -154,7 +152,6 @@ export default function ReviewsGallery({
         w.style.filter = reduced ? "none" : `blur(${((1 - v) * 12).toFixed(1)}px)`;
       });
 
-      if (ctrRef.current) ctrRef.current.textContent = `(${Math.round(sp * 100)})`;
       if (fillRef.current) fillRef.current.style.height = `${(sp * 100).toFixed(1)}%`;
       if (hintRef.current) hintRef.current.style.opacity = sp > 0.02 ? "0" : "1";
     };
@@ -200,7 +197,6 @@ export default function ReviewsGallery({
                 </span>
               ))}
             </h2>
-            <div className="ag-orb" />
           </div>
 
           {reviews.map((r, i) => (
@@ -218,7 +214,6 @@ export default function ReviewsGallery({
             </div>
           ))}
 
-          <div className="ag-ctr" ref={ctrRef}>(0)</div>
           <div className="ag-lab">
             <span>Reviews</span>
             <div className="ag-bar"><i ref={fillRef} /></div>
@@ -247,6 +242,7 @@ type MarqueeProps = {
   reverse?: boolean;
   /** Set false when a parent already injected the styles. */
   withStyles?: boolean;
+  variant?: "servers" | "display";
 };
 
 /** Slow looping strip of icons + names. Reusable on its own (e.g. for the six bots). Hidden when items is empty. */
@@ -256,6 +252,7 @@ export function LogoMarquee({
   secondsPerItem = 7,
   reverse = false,
   withStyles = true,
+  variant = "servers",
 }: MarqueeProps) {
   if (!items.length) return null;
 
@@ -265,17 +262,19 @@ export function LogoMarquee({
   const renderItem = (s: TrustedServer, key: string, dup: boolean) => {
     const inner = (
       <>
-        {s.icon ? (
+        {variant === "servers" && s.icon ? (
           <img className="ag-sico" src={s.icon} alt="" width={28} height={28} loading="lazy" decoding="async" />
-        ) : (
+        ) : variant === "servers" ? (
           <span className="ag-sico ag-sfb" aria-hidden="true">{s.name.charAt(0)}</span>
-        )}
+        ) : null}
         <span className="ag-sname">{s.name}</span>
       </>
     );
     return (
       <li className={dup ? "ag-srv ag-dup" : "ag-srv"} key={key} aria-hidden={dup || undefined}>
-        {s.href ? (
+        {variant === "display" ? (
+          <a href={`#module-${s.name.toLowerCase()}`} tabIndex={dup ? -1 : undefined}>{inner}</a>
+        ) : s.href ? (
           <a href={s.href} target="_blank" rel="noopener noreferrer" tabIndex={dup ? -1 : undefined}>{inner}</a>
         ) : (
           inner
@@ -287,7 +286,7 @@ export function LogoMarquee({
   return (
     <>
       {withStyles && <style>{MARQUEE_CSS}</style>}
-      <section className="ag-trust" aria-label={label}>
+      <section className={`ag-trust ${variant === "display" ? "ag-display" : ""}`} aria-label={label}>
         <p className="ag-trust-label">{label}</p>
         <div className="ag-marq">
           <ul
@@ -328,21 +327,19 @@ const MARQUEE_CSS = `
 `;
 
 const CSS = `
-.ag-wrap{position:relative;height:560vh;--ag-cw:250px;--ag-ch:146px;--ag-line:rgba(255,255,255,.14);--ag-mute:#9aa0b4;color:#f3f4f8}
+.ag-wrap{position:relative;height:400vh;--ag-cw:250px;--ag-ch:146px;--ag-line:rgba(255,255,255,.14);--ag-mute:#9aa0b4;color:#f3f4f8}
 .ag-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1000px;perspective-origin:50% 50%}
 .ag-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;pointer-events:none;z-index:200;will-change:transform,opacity,filter}
 .ag-title{margin:0;font-size:clamp(18px,3.2vw,44px);line-height:1.1;letter-spacing:-.02em;display:flex;flex-wrap:wrap;justify-content:center;gap:.04em .3em;max-width:44vw;min-width:200px}
 .ag-w{display:inline-block;will-change:transform,opacity,filter}
-.ag-orb{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#cfd5ff 55%,#7c8cff);box-shadow:0 0 40px 8px rgba(124,140,255,.45)}
 .ag-card{position:absolute;left:50%;top:50%;width:var(--ag-cw);height:var(--ag-ch);margin:calc(var(--ag-ch)/-2) 0 0 calc(var(--ag-cw)/-2);padding:14px 16px;border-radius:16px;border:1px solid var(--ag-line);background:rgba(22,24,34,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;flex-direction:column;justify-content:space-between;opacity:0;will-change:transform,opacity;backface-visibility:hidden}
 .ag-top{display:flex;align-items:center;gap:10px}
 .ag-av{width:30px;height:30px;border-radius:50%;border:1px solid var(--ag-line);display:grid;place-items:center;font-size:13px;flex:none}
 .ag-nm{font-size:13px;font-weight:600;line-height:1.2;min-width:0}
 .ag-nm small{display:block;font-weight:400;color:var(--ag-mute);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ag-st{margin-left:auto;font-size:11px;letter-spacing:1px;color:#fff;white-space:nowrap}
-.ag-tx{margin:0;font-size:13px;line-height:1.35;color:#d9dcea;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ag-tx{margin:0;font-size:13px;line-height:1.4;color:#d9dcea;overflow:visible}
 .ag-tg{align-self:flex-start;font-size:10.5px;padding:3px 9px;border:1px solid var(--ag-line);border-radius:99px;color:var(--ag-mute)}
-.ag-ctr{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--ag-mute);z-index:300;font-variant-numeric:tabular-nums}
 .ag-lab{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:10px;z-index:300;font-size:11px;color:var(--ag-mute)}
 .ag-lab span{writing-mode:vertical-rl}
 .ag-bar{width:2px;height:120px;background:var(--ag-line);position:relative;overflow:hidden;border-radius:2px}
@@ -351,7 +348,7 @@ const CSS = `
 @media (max-width:640px){
   .ag-wrap{--ag-cw:176px;--ag-ch:122px}
   .ag-card{padding:10px 12px}
-  .ag-tx{font-size:11.5px;-webkit-line-clamp:2}
+  .ag-tx{font-size:11.5px}
   .ag-nm{font-size:12px}
   .ag-av{width:26px;height:26px}
   .ag-st{display:none}

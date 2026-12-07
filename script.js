@@ -16,7 +16,6 @@ const dashboard = document.querySelector('#dashboard');
 const dashboardContent = document.querySelector('#dashboard-content');
 const dashboardTitle = document.querySelector('#dashboard-title');
 const nav = document.querySelector('#public-nav');
-const toast = document.querySelector('#toast');
 const modalBackdrop = document.querySelector('#modal-backdrop');
 const modalContent = document.querySelector('#modal-content');
 let activeTab = 'Overview';
@@ -25,7 +24,7 @@ let authenticated = false;
 
 const escapeHtml = (value) => String(value).replace(/[&<>'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
 const currentBotState = (botName) => activeServer.bots.includes(botName);
-const showToast = (message) => { toast.textContent = message; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2600); };
+const showToast = (message) => { if (typeof console !== 'undefined') console.info(message); };
 const closeModal = () => modalBackdrop.classList.add('hidden');
 const openModal = (title, body, actionLabel = 'Continue', onConfirm = () => {}) => {
   modalContent.innerHTML = `<h2 id="modal-title">${title}</h2>${body}<button class="pill-button primary" data-modal-action>${actionLabel}</button>`;
@@ -79,4 +78,36 @@ document.querySelector('.modal-close')?.addEventListener('click', closeModal);
 document.querySelectorAll('a[href="#dashboard"]').forEach((element) => element.addEventListener('click', (event) => { event.preventDefault(); authenticated ? enterDashboard() : login(); }));
 document.querySelector('.mobile-menu-button')?.addEventListener('click', () => { const open = nav.classList.toggle('nav-open'); const mobileLinks = document.querySelector('.public-links') || document.querySelector('.nav-links'); if (mobileLinks) mobileLinks.style.display = open ? 'flex' : ''; });
 document.querySelector('.drawer-button')?.addEventListener('click', () => dashboard.classList.toggle('drawer-open'));
+
+const stackBuilder = document.querySelector('[data-stack-builder]');
+if (stackBuilder) {
+  const settings = {
+    music: { label: 'Music', controls: [['DJ role', 'select', 'Members'], ['Queue replies', 'toggle', true], ['Default volume', 'range', 70]] },
+    security: { label: 'Security', controls: [['Raid protection', 'toggle', true], ['Log channel', 'select', 'mod-log'], ['Verification level', 'range', 2]] },
+    greet: { label: 'Greet', controls: [['Welcome cards', 'toggle', true], ['Join channel', 'select', '#welcome'], ['Auto-role delay', 'range', 0]] },
+    ping: { label: 'Ping', controls: [['Live alerts', 'toggle', true], ['Alert role', 'select', '@Live'], ['Quiet hours', 'range', 22]] },
+    ticket: { label: 'Ticket', controls: [['Private channels', 'toggle', true], ['Support category', 'select', 'Support'], ['Auto-close after', 'range', 24]] },
+    level: { label: 'Level', controls: [['XP awards', 'toggle', true], ['Rank channel', 'select', '#general'], ['XP per message', 'range', 10]] },
+  };
+  const rows = [...stackBuilder.querySelectorAll('[data-stack-bot]')];
+  const controls = stackBuilder.querySelector('[data-stack-controls]');
+  const title = stackBuilder.querySelector('[data-stack-settings-title]');
+  const crash = stackBuilder.querySelector('[data-stack-crash]');
+  const status = stackBuilder.querySelector('[data-stack-isolation-status]');
+  const dots = stackBuilder.querySelector('[data-stack-isolation-dots]');
+  let selected = 'music'; let crashed = '';
+  const renderStack = () => {
+    const bot = settings[selected];
+    rows.forEach((row) => { const active = row.dataset.stackBot === selected; row.classList.toggle('is-selected', active); row.setAttribute('aria-selected', String(active)); });
+    title.textContent = `SETTINGS: ${bot.label.toUpperCase()}`;
+    controls.innerHTML = bot.controls.map(([label, type, value]) => type === 'toggle' ? `<label class="stack-control"><span>${label}</span><input type="checkbox" ${value ? 'checked' : ''} /></label>` : type === 'range' ? `<label class="stack-control"><span>${label}<output>${value}</output></span><input type="range" min="0" max="100" value="${value}" /></label>` : `<label class="stack-control"><span>${label}</span><select><option>${value}</option><option>Default</option><option>Custom</option></select></label>`).join('');
+    dots.innerHTML = rows.map((row) => `<span class="stack-isolation-dot ${crashed === row.dataset.stackBot ? 'is-offline' : ''}" title="${settings[row.dataset.stackBot].label} ${crashed === row.dataset.stackBot ? 'offline' : 'online'}"></span>`).join('');
+    status.textContent = crashed ? `${settings[crashed].label} is down. The other bots keep running.` : 'All bots keep running.';
+    crash.textContent = crashed === selected ? `Restore ${bot.label}` : `Simulate a crash in ${bot.label}`;
+    crash.disabled = Boolean(crashed && crashed !== selected);
+  };
+  rows.forEach((row) => row.addEventListener('click', () => { selected = row.dataset.stackBot; renderStack(); }));
+  crash.addEventListener('click', () => { crashed = crashed === selected ? '' : selected; renderStack(); });
+  renderStack();
+}
 bindActions();

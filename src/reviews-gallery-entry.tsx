@@ -28,6 +28,7 @@ if (suiteRoot) {
       label="The Aurex suite"
       secondsPerItem={7}
       reverse={false}
+      variant="display"
     />,
   );
 }
