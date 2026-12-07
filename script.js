@@ -82,12 +82,12 @@ document.querySelector('.drawer-button')?.addEventListener('click', () => dashbo
 const stackBuilder = document.querySelector('[data-stack-builder]');
 if (stackBuilder) {
   const settings = {
-    music: { label: 'Music', controls: [['DJ role', 'select', 'Members'], ['Queue replies', 'toggle', true], ['Default volume', 'range', 70]] },
-    security: { label: 'Security', controls: [['Raid protection', 'toggle', true], ['Log channel', 'select', 'mod-log'], ['Verification level', 'range', 2]] },
-    greet: { label: 'Greet', controls: [['Welcome cards', 'toggle', true], ['Join channel', 'select', '#welcome'], ['Auto-role delay', 'range', 0]] },
-    ping: { label: 'Ping', controls: [['Live alerts', 'toggle', true], ['Alert role', 'select', '@Live'], ['Quiet hours', 'range', 22]] },
-    ticket: { label: 'Ticket', controls: [['Private channels', 'toggle', true], ['Support category', 'select', 'Support'], ['Auto-close after', 'range', 24]] },
-    level: { label: 'Level', controls: [['XP awards', 'toggle', true], ['Rank channel', 'select', '#general'], ['XP per message', 'range', 10]] },
+    music: { label: 'Music', controls: [['Voice channel', 'select', 'Any voice channel'], ['Queue control', 'toggle', true], ['Playlist source', 'select', 'YouTube / Spotify']] },
+    security: { label: 'Security', controls: [['Blocks raids', 'toggle', true], ['Filters spam', 'toggle', true], ['Moderation logs', 'select', 'Enabled']] },
+    greet: { label: 'Greet', controls: [['Welcome cards', 'toggle', true], ['Role assignment', 'toggle', true], ['Join messages', 'select', 'Enabled']] },
+    ping: { label: 'Ping', controls: [['YouTube live alerts', 'toggle', true], ['Role mentions', 'toggle', true], ['Alert message', 'select', 'Custom']] },
+    ticket: { label: 'Ticket', controls: [['Private channel', 'toggle', true], ['Support request', 'select', 'Member needs help'], ['Ticket action', 'select', 'Open']] },
+    level: { label: 'Level', controls: [['Message XP', 'toggle', true], ['Member ranks', 'select', 'Enabled'], ['Rank display', 'select', 'Member rank']] },
   };
   const rows = [...stackBuilder.querySelectorAll('[data-stack-bot]')];
   const controls = stackBuilder.querySelector('[data-stack-controls]');
