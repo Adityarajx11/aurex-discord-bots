@@ -76,16 +76,12 @@
             <a class="primary-button" href="#modules">Explore the bots</a>
             <a class="text-button hero-secondary-button auth-cta" href="#dashboard" data-auth-cta>Open dashboard</a>
           </div>
-          <nav class="hero-module-chips" aria-label="Available bots">
-            <a href="#modules" data-story-shortcut="0">Music</a>
-            <a href="#modules" data-story-shortcut="1">Security</a>
-            <a href="#modules" data-story-shortcut="2">Greet</a>
-            <a href="#modules" data-story-shortcut="3">Ping</a>
-            <a href="#modules" data-story-shortcut="4">Ticket</a>
-            <a href="#modules" data-story-shortcut="5">Level</a>
-          </nav>
         </section>
       </main>
+
+      <section id="bot-suite-marquee" aria-label="The Aurex suite">
+        <div id="bot-suite-marquee-root"></div>
+      </section>
 
       <section class="module-story" id="modules" aria-labelledby="module-story-title" data-module-story>
         <div class="module-story-stage">
@@ -94,16 +90,12 @@
             <h2 id="module-story-title">One bot for each job.</h2>
           </div>
           <div class="story-step-progress" role="progressbar" aria-label="Bot suite story progress" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1"><span data-story-progress-fill></span></div>
-          <div class="story-navigation">
-            <div class="story-counter" aria-label="Module 01 of 06"><span class="story-counter-window"><span class="story-counter-reel" data-story-counter aria-hidden="true"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span></span></span><span class="story-counter-total">/ 06</span></div>
-            <span class="story-scroll-note">SCROLL TO EXPLORE <span>↓</span></span>
-          </div>
           <div class="story-panels">
-          <article class="story-panel is-active" data-story-panel="0" data-bot="music" style="--bot-accent:#5CE1E6" aria-hidden="false">
+          <article id="module-music" class="story-panel is-active" data-story-panel="0" data-bot="music" style="--bot-accent:var(--accent)" aria-hidden="false">
             <div class="story-module-meta"><span>MODULE 01</span><span class="story-meta-divider">/</span><span>MUSIC</span></div>
+            <h3 class="story-module-title"><span data-story-name>Music</span></h3>
             <div class="story-panel-layout">
               <div class="story-editorial text-shade">
-                <h3 class="story-module-title"><span data-story-name>Music</span></h3>
                 <p class="story-module-copy">Plays music from YouTube and Spotify in any voice channel.</p>
                 <a class="module-invite" href="#connect" data-bot-invite="music">Add Music to Discord <span aria-hidden="true">↗</span></a>
               </div>
@@ -114,60 +106,70 @@
               </div>
             </div>
           </article>
-          <article class="story-panel" data-story-panel="1" data-bot="security" style="--bot-accent:#5CE1E6" aria-hidden="true">
+          <article id="module-security" class="story-panel" data-story-panel="1" data-bot="security" style="--bot-accent:var(--accent)" aria-hidden="true">
             <div class="story-module-meta"><span>MODULE 02</span><span class="story-meta-divider">/</span><span>SECURITY</span></div>
+            <h3 class="story-module-title"><span data-story-name>Security</span></h3>
             <div class="story-panel-layout">
               <div class="story-editorial text-shade">
-                <h3 class="story-module-title"><span data-story-name>Security</span></h3>
-                <p class="story-module-copy">Blocks raids, filters spam and logs moderation actions.</p><a class="module-invite" href="#connect" data-bot-invite="security">Add Security to Discord <span aria-hidden="true">↗</span></a></div><div class="story-command-card">
+                <p class="story-module-copy">Blocks raids, filters spam and logs moderation actions.</p><a class="module-invite" href="#connect" data-bot-invite="security">Add Security to Discord <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="story-command-card">
                 <div class="story-card-top"><span><i aria-hidden="true"></i> AUREX / LIVE PREVIEW</span><span>BOT 02 / 06</span></div>
                 <div class="story-command"><b aria-hidden="true">›</b><span data-command-text>/verify @newcomer</span></div>
                 <div class="story-reply"><span aria-hidden="true">↳</span><span data-story-result>Verified · risk check complete · role granted</span></div>
               </div>
             </div>
           </article>
-          <article class="story-panel" data-story-panel="2" data-bot="greet" style="--bot-accent:#5CE1E6" aria-hidden="true">
+          <article id="module-greet" class="story-panel" data-story-panel="2" data-bot="greet" style="--bot-accent:var(--accent)" aria-hidden="true">
             <div class="story-module-meta"><span>MODULE 03</span><span class="story-meta-divider">/</span><span>GREET</span></div>
+            <h3 class="story-module-title"><span data-story-name>Greet</span></h3>
             <div class="story-panel-layout">
               <div class="story-editorial text-shade">
-                <h3 class="story-module-title"><span data-story-name>Greet</span></h3>
-                <p class="story-module-copy">Sends welcome cards and assigns roles when someone joins.</p><a class="module-invite" href="#connect" data-bot-invite="greet">Add Greet to Discord <span aria-hidden="true">↗</span></a></div><div class="story-command-card">
+                <p class="story-module-copy">Sends welcome cards and assigns roles when someone joins.</p><a class="module-invite" href="#connect" data-bot-invite="greet">Add Greet to Discord <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="story-command-card">
                 <div class="story-card-top"><span><i aria-hidden="true"></i> AUREX / LIVE PREVIEW</span><span>BOT 03 / 06</span></div>
                 <div class="story-command"><b aria-hidden="true">›</b><span data-command-text>/welcome preview</span></div>
                 <div class="story-reply"><span aria-hidden="true">↳</span><span data-story-result>Welcome card ready · @newcomer given Member</span></div>
               </div>
             </div>
           </article>
-          <article class="story-panel" data-story-panel="3" data-bot="ping" style="--bot-accent:#5CE1E6" aria-hidden="true">
+          <article id="module-ping" class="story-panel" data-story-panel="3" data-bot="ping" style="--bot-accent:var(--accent)" aria-hidden="true">
             <div class="story-module-meta"><span>MODULE 04</span><span class="story-meta-divider">/</span><span>PING</span></div>
+            <h3 class="story-module-title"><span data-story-name>Ping</span></h3>
             <div class="story-panel-layout">
               <div class="story-editorial text-shade">
-                <h3 class="story-module-title"><span data-story-name>Ping</span></h3>
-                <p class="story-module-copy">Posts an alert when a YouTube channel goes live.</p><a class="module-invite" href="#connect" data-bot-invite="ping">Add Ping to Discord <span aria-hidden="true">↗</span></a></div><div class="story-command-card">
+                <p class="story-module-copy">Posts an alert when a YouTube channel goes live.</p><a class="module-invite" href="#connect" data-bot-invite="ping">Add Ping to Discord <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="story-command-card">
                 <div class="story-card-top"><span><i aria-hidden="true"></i> AUREX / LIVE PREVIEW</span><span>BOT 04 / 06</span></div>
                 <div class="story-command"><b aria-hidden="true">›</b><span data-command-text>/alert test</span></div>
                 <div class="story-reply"><span aria-hidden="true">↳</span><span data-story-result>Live alert sent · role mentioned · monitoring on</span></div>
               </div>
             </div>
           </article>
-          <article class="story-panel" data-story-panel="4" data-bot="ticket" style="--bot-accent:#5CE1E6" aria-hidden="true">
+          <article id="module-ticket" class="story-panel" data-story-panel="4" data-bot="ticket" style="--bot-accent:var(--accent)" aria-hidden="true">
             <div class="story-module-meta"><span>MODULE 05</span><span class="story-meta-divider">/</span><span>TICKET</span></div>
+            <h3 class="story-module-title"><span data-story-name>Ticket</span></h3>
             <div class="story-panel-layout">
               <div class="story-editorial text-shade">
-                <h3 class="story-module-title"><span data-story-name>Ticket</span></h3>
-                <p class="story-module-copy">Opens a private channel when a member needs support.</p><a class="module-invite" href="#connect" data-bot-invite="ticket">Add Ticket to Discord <span aria-hidden="true">↗</span></a></div><div class="story-command-card">
+                <p class="story-module-copy">Opens a private channel when a member needs support.</p><a class="module-invite" href="#connect" data-bot-invite="ticket">Add Ticket to Discord <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="story-command-card">
                 <div class="story-card-top"><span><i aria-hidden="true"></i> AUREX / LIVE PREVIEW</span><span>BOT 05 / 06</span></div>
                 <div class="story-command"><b aria-hidden="true">›</b><span data-command-text>/ticket open billing</span></div>
                 <div class="story-reply"><span aria-hidden="true">↳</span><span data-story-result>Ticket opened · your team has been notified</span></div>
               </div>
             </div>
           </article>
-          <article class="story-panel" data-story-panel="5" data-bot="level" style="--bot-accent:#5CE1E6" aria-hidden="true">
+          <article id="module-level" class="story-panel" data-story-panel="5" data-bot="level" style="--bot-accent:var(--accent)" aria-hidden="true">
             <div class="story-module-meta"><span>MODULE 06</span><span class="story-meta-divider">/</span><span>LEVEL</span></div>
+            <h3 class="story-module-title"><span data-story-name>Level</span></h3>
             <div class="story-panel-layout">
               <div class="story-editorial text-shade">
-                <h3 class="story-module-title"><span data-story-name>Level</span></h3>
-                <p class="story-module-copy">Awards XP for messages and shows member ranks.</p><a class="module-invite" href="#connect" data-bot-invite="level">Add Level to Discord <span aria-hidden="true">↗</span></a></div><div class="story-command-card">
+                <p class="story-module-copy">Awards XP for messages and shows member ranks.</p><a class="module-invite" href="#connect" data-bot-invite="level">Add Level to Discord <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="story-command-card">
                 <div class="story-card-top"><span><i aria-hidden="true"></i> AUREX / LIVE PREVIEW</span><span>BOT 06 / 06</span></div>
                 <div class="story-command"><b aria-hidden="true">›</b><span data-command-text>/rank @you</span></div>
                 <div class="story-reply"><span aria-hidden="true">↳</span><span data-story-result>Rank updated · reward progress ready</span></div>
@@ -179,6 +181,7 @@
       </section>
       <section id="reviews-gallery" aria-label="Server reviews">
         <div id="reviews-gallery-root"></div>
+        <a class="reviews-story-link" href="#connect">Share your server story <span aria-hidden="true">↗</span></a>
       </section>
 
 
@@ -202,38 +205,26 @@
 
 
 
-      <section class="compare-section" aria-labelledby="compare-title" data-compare-section>
-        <div class="section-heading compare-heading text-shade">
-          <span class="section-kicker">AUREX VS ALL-IN-ONE BOTS</span>
-          <h2 id="compare-title">One bot for each job, not one bot for everything.</h2>
-          <p>Installing only what you need means fewer things can break.</p>
-        </div>
-        <div class="compare-pair">
-          <article class="comparison-panel comparison-aurex" aria-labelledby="comparison-aurex-title">
-            <h3 id="comparison-aurex-title">Aurex</h3>
-            <p>Add only the bots you need.</p>
-            <p>One bot, one clear job.</p>
-            <p>Separate settings for every bot.</p>
-          </article>
-          <article class="comparison-panel comparison-generalist" aria-labelledby="comparison-generalist-title">
-            <h3 id="comparison-generalist-title">All-in-one bots</h3>
-            <p>Every feature installed, even unused ones.</p>
-            <p>One bot doing ten jobs at once.</p>
-            <p>One broken feature can take the whole bot down.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="why-section" id="why-story" aria-labelledby="why-title">
+      <section class="why-section dashboard-section" id="why-story" aria-labelledby="why-title">
         <div class="why-copy text-shade">
-          <span class="section-kicker">WHY AUREX</span>
-          <h2 id="why-title">Run each job with its own bot and its own settings.</h2>
-          <p>Start with Music. Add Security, Greet, Ping, Ticket or Level when you need them. Each bot keeps its own settings.</p>
+          <span class="section-kicker">ONE DASHBOARD</span>
+          <h2 id="why-title">Six bots. <em class="script-accent">One dashboard.</em></h2>
+          <p>Pick a server, tune each bot, save.</p>
         </div>
-        <div class="why-principles-list" aria-label="Aurex principles">
-          <article class="why-row" data-why-card><span class="why-card-number">01</span><div><h3>Modular</h3><p>Install only the bots you need, then add more as your server grows.</p></div></article>
-          <article class="why-row" data-why-card><span class="why-card-number">02</span><div><h3>Fast</h3><p>Slash commands reply in the channel where you run them.</p></div></article>
-          <article class="why-row" data-why-card><span class="why-card-number">03</span><div><h3>Separate</h3><p>A bug in one bot cannot take down the others.</p></div></article>
+        <div class="dashboard-visual" data-dashboard-visual>
+          <canvas class="dashboard-dot-grid" data-dashboard-dots aria-hidden="true"></canvas>
+          <div class="dashboard-screenshot-slot" role="img" aria-label="Aurex dashboard screenshot will appear here when supplied">
+            <div class="dashboard-slot-copy">
+              <span class="section-kicker">DASHBOARD PREVIEW</span>
+              <strong>Screenshot slot</strong>
+              <p>Send a clean Aurex dashboard screenshot to replace this frame.</p>
+            </div>
+          </div>
+        </div>
+        <div class="dashboard-principles" aria-label="Aurex principles">
+          <p>Add only the bots you need.</p>
+          <p>One bot, one clear job.</p>
+          <p>Separate settings for every bot.</p>
         </div>
         <a class="outline-button why-stack-button" href="#modules">Build your stack <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
       </section>
@@ -253,7 +244,7 @@
       <footer class="site-footer" aria-label="Aurex footer">
         <div class="footer-main">
           <div class="footer-brand-panel">
-            <a class="footer-brand" href="#top" aria-label="Aurex home"><img class="footer-brand-logo" src="/assets/aurex-mark-white.svg" alt="" aria-hidden="true" /><span>AUREX</span></a>
+            <a class="footer-brand" href="#top" aria-label="Aurex home"><img class="footer-brand-logo" src="/assets/aurex-mark-white.svg" alt="Aurex" /><span>AUREX</span></a>
             <p class="footer-tagline">Six bots, each built for one job, managed from one dashboard.</p>
           </div>
           <div class="footer-columns">
@@ -283,7 +274,7 @@
       </footer>
     </div>
     <section class="dashboard-shell hidden" id="dashboard" aria-label="AUREX dashboard"><aside class="sidebar"><a class="brand" href="#home"><span class="brand-mark">✣</span><span>AUREX</span></a><div class="server-switcher"><span class="server-icon">A</span><div><small>MANAGING</small><strong>Arcadia HQ</strong></div><span>⌄</span></div><nav class="side-nav" id="side-nav"></nav><div class="sidebar-bottom"><button class="side-link" data-action="logout">↩ <span>Log out</span></button></div></aside><div class="dashboard-main"><header class="dashboard-top"><button class="drawer-button" aria-label="Open sidebar">☰</button><div><span class="eyebrow">ARCADA HQ / CONTROL ROOM</span><h1 id="dashboard-title">Overview</h1></div><div class="user-chip"><span class="avatar">A</span><span class="user-name">Alex Morgan</span><span>⌄</span></div></header><div class="dashboard-content" id="dashboard-content"></div></div></section>
-    <div class="modal-backdrop hidden" id="modal-backdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" aria-label="Close">×</button><div id="modal-content"></div></div></div><div class="toast" id="toast" role="status"></div>
+    <div class="modal-backdrop hidden" id="modal-backdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" aria-label="Close">×</button><div id="modal-content"></div></div></div>
     <svg class="svg-defs" aria-hidden="true" focusable="false"><defs><g id="clover-mark" fill="currentColor"><circle cx="10" cy="10" r="8" /><circle cx="24" cy="10" r="8" /><circle cx="10" cy="24" r="8" /><circle cx="24" cy="24" r="8" /></g></defs></svg>
     <script src="/script.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
