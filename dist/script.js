@@ -111,3 +111,36 @@ if (stackBuilder) {
   renderStack();
 }
 bindActions();
+
+
+// One dashboard visual: keep the supplied-image slot honest while preserving the requested reveal treatment.
+const dashboardVisual = document.querySelector('[data-dashboard-visual]');
+const dashboardDots = dashboardVisual?.querySelector('[data-dashboard-dots]');
+if (dashboardVisual && dashboardDots && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const ctx = dashboardDots.getContext('2d');
+  const resize = () => {
+    const rect = dashboardVisual.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dashboardDots.width = Math.max(1, Math.floor(rect.width * dpr));
+    dashboardDots.height = Math.max(1, Math.floor(rect.height * dpr));
+    dashboardDots.style.width = `${rect.width}px`;
+    dashboardDots.style.height = `${rect.height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, rect.width, rect.height);
+    const gap = 18;
+    for (let y = gap; y < rect.height; y += gap) {
+      for (let x = gap; x < rect.width; x += gap) {
+        const wave = Math.sin(x * .025) * Math.cos(y * .02);
+        const radius = 1.1 + Math.max(0, wave) * 1.7;
+        ctx.fillStyle = `rgba(230,194,122,${0.12 + Math.max(0, wave) * .18})`;
+        ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  };
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) { dashboardVisual.classList.add('is-entering', 'is-visible'); observer.disconnect(); }
+  }, { threshold: .28 });
+  observer.observe(dashboardVisual);
+}

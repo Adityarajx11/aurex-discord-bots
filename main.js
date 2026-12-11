@@ -124,9 +124,8 @@ if (story) {
   const resultNodes = panels.map((panel) => panel.querySelector('[data-story-result]'));
   const nameNodes = panels.map((panel) => panel.querySelector('[data-story-name]'));
   const progressFill = story.querySelector('[data-story-progress-fill]');
-  const counterReel = story.querySelector('[data-story-counter]');
   const progressBar = story.querySelector('.story-step-progress');
-  const accentColors = panels.map(() => '#5CE1E6');
+  const accentColors = panels.map(() => 'var(--accent)');
   const pageRail = document.querySelector('[data-page-scroll-rail]');
   const storyVisibility = new IntersectionObserver(([entry]) => {
     story.classList.toggle('is-in-view', entry.isIntersecting);
@@ -169,8 +168,6 @@ if (story) {
       if (i === index) dot.setAttribute('aria-current', 'step');
       else dot.removeAttribute('aria-current');
     });
-    const counter = story.querySelector('.story-counter');
-    if (counter) counter.setAttribute('aria-label', `Module ${String(index + 1).padStart(2, '0')} of 06`);
     if (progressBar) progressBar.setAttribute('aria-valuenow', String(index + 1));
   };
   setActiveStoryStep(0, false);
@@ -231,7 +228,6 @@ if (story) {
       });
 
       storyTimeline.to(progressFill, { scaleX: 1, duration: panels.length, ease: 'none' }, 0);
-      storyTimeline.to(counterReel, { yPercent: -83.333333, duration: panels.length, ease: 'none' }, 0);
       panels.forEach((panel, index) => {
         const at = index;
         if (index > 0) {
@@ -264,7 +260,6 @@ if (story) {
           if (!entry.isIntersecting) return;
           const index = Math.max(0, panels.indexOf(entry.target));
           setActiveStoryStep(index, false);
-          if (counterReel) gsap.set(counterReel, { yPercent: -(100 * index / panels.length) });
           if (progressFill) gsap.set(progressFill, { scaleX: index / (panels.length - 1) });
         });
       }, { threshold: 0.35 });
@@ -288,7 +283,7 @@ if (story) {
   if (pageRail) {
     const targets = [
       ['#modules', 'Bot suite'], ['#reviews-gallery', 'Reviews'], ['#founder-note', 'Why I built this'],
-      ['.compare-section', 'Comparison'], ['#bot-suite', 'The Aurex suite'],
+      ['#bot-suite-marquee', 'The Aurex suite'],
       ['#why-story', 'Why Aurex'], ['#connect', 'Get started']
     ].map(([selector, label]) => ({ element: document.querySelector(selector), label })).filter((item) => item.element);
     const dotsHost = pageRail.querySelector('[data-page-scroll-dots]');
