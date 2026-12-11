@@ -843,7 +843,7 @@ h1, h2, h3, .hero-title { font-family: var(--font-display); font-weight: 600; le
 }
 .section-heading h2 .script-accent, .showcase-heading h2 .script-accent, .why-copy h2 .script-accent, .connect-section h2 .script-accent { color: var(--accent); font-family: var(--font-script); font-weight: 400; letter-spacing: 0; text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 58585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858585858%, transparent), 0 0 28px color-mix(in srgb, var(--accent) 42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242%, transparent); }
 
-/* Global system: monochrome ink, cool paper, quiet graphite, one cyan signal. */
+/* Global system: monochrome ink, cool paper, quiet graphite, one champagne signal. */
 :root {
   --bg: #050505;
   --surface: #0B0D12;
@@ -1685,7 +1685,7 @@ p,
 }
 
 
-/* Aurex design-polish pass: one cyan signal, quiet surfaces, deliberate spacing. */
+/* Aurex design-polish pass: one champagne signal, quiet surfaces, deliberate spacing. */
 :root {
   --aurex-accent: var(--accent);
   --aurex-ink: #F4F4F0;
@@ -1754,7 +1754,7 @@ p,
 .hero-module-chips a:focus-visible {
   border-color: var(--aurex-accent);
   color: var(--aurex-ink) !important;
-  background: rgba(92, 225, 230, .08);
+  background: rgba(230, 194, 122, .08);
 }
 
 .story-panel {
@@ -1806,7 +1806,7 @@ p,
   gap: 8px;
   margin-top: 22px;
   padding-bottom: 5px;
-  border-bottom: 1px solid rgba(92, 225, 230, .65);
+  border-bottom: 1px solid rgba(230, 194, 122, .65);
   color: var(--aurex-accent) !important;
   font: 600 12px/1.4 var(--font-mono);
   text-decoration: none;
@@ -2464,4 +2464,90 @@ body {
   .story-module-copy { max-width: 520px; margin-inline: auto; }
   .story-command-card { width: min(520px, 100%); margin-inline: auto; }
   .story-module-title { font-size: clamp(58px, 11vw, 88px) !important; }
+}
+
+/* Urgent regression fix: module story is explicitly three rows. */
+.story-panel {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: auto auto auto !important;
+  align-content: start !important;
+  gap: clamp(18px, 2.4vw, 32px) !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+.story-module-meta,
+.story-module-title,
+.story-panel-layout { min-width: 0 !important; width: 100% !important; }
+.story-module-title {
+  display: block !important;
+  margin: 0 !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  hyphens: none !important;
+  font-size: clamp(48px, 12vw, 150px) !important;
+  line-height: .92 !important;
+  letter-spacing: -.065em !important;
+}
+.story-module-title .story-word { white-space: nowrap !important; }
+.story-panel-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 560px) !important;
+  gap: clamp(48px, 6vw, 88px) !important;
+  align-items: start !important;
+}
+.story-editorial { min-width: 0 !important; }
+.story-command-card { width: 100% !important; max-width: 560px !important; min-width: 0 !important; }
+.module-invite,
+.module-invite:hover,
+.module-invite:focus-visible { border-bottom-color: var(--accent) !important; text-decoration-color: var(--accent) !important; }
+.hero-module-chips a:hover,
+.hero-module-chips a:focus-visible { background: rgba(230, 194, 122, .08) !important; }
+
+/* Keep scrims and background layers viewport-wide, including iPad Safari. */
+.site-background,
+.site-background::before,
+.site-background::after,
+#wayglim-root,
+.module-story-stage::before {
+  width: 100vw !important;
+  max-width: none !important;
+}
+.site-background { left: 0 !important; right: auto !important; }
+
+@media (max-width: 899px) {
+  .story-panel-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 22px !important;
+  }
+  .story-command-card { max-width: none !important; }
+}
+@media (max-width: 420px) {
+  .story-module-title { font-size: clamp(48px, 12vw, 64px) !important; }
+}
+
+/* Decorative marquee tracks must never widen the document viewport. */
+html,
+body,
+#public-site,
+#bot-suite-marquee,
+#bot-suite-marquee .ag-marq { overflow-x: hidden !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .story-panels {
+    position: relative !important;
+    left: 0 !important;
+    right: auto !important;
+    top: 0 !important;
+    width: 100% !important;
+    transform: none !important;
+  }
+  .story-panel {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+  }
 }

@@ -201,12 +201,11 @@ if (story) {
       gsap.set(panels[0], { autoAlpha: 1, y: 0 });
       gsap.set(nameWordNodes[0], { autoAlpha: 1, y: 0 });
       gsap.set(commandCharNodes[0], { autoAlpha: 1 });
-      gsap.set(resultNodes[0], { autoAlpha: 1, y: 0 });
       panels.forEach((panel, index) => {
         if (index === 0) return;
         gsap.set(nameWordNodes[index], { autoAlpha: 0, y: 16 });
         gsap.set(commandCharNodes[index], { autoAlpha: 0 });
-        gsap.set(resultNodes[index], { autoAlpha: 0, y: 8 });
+        gsap.set(resultNodes[index], { autoAlpha: 1, y: 0 });
       });
 
       const storyTimeline = gsap.timeline({
@@ -236,7 +235,6 @@ if (story) {
         }
         storyTimeline.to(nameWordNodes[index], { autoAlpha: 1, y: 0, duration: 0.2, stagger: 0.075, ease: 'power2.out' }, at + 0.08);
         storyTimeline.to(commandCharNodes[index], { autoAlpha: 1, duration: 0.01, stagger: 0.009, ease: 'none' }, at + 0.34);
-        storyTimeline.to(resultNodes[index], { autoAlpha: 1, y: 0, duration: 0.18, ease: 'power1.out' }, at + 0.78);
       });
       storyTimeline.to({}, { duration: 1 }, panels.length - 1);
 
@@ -252,7 +250,7 @@ if (story) {
         const reveal = gsap.timeline({ scrollTrigger: { trigger: panel, start: 'top 82%', toggleActions: 'play none none reverse' } });
         reveal.fromTo(nameWordNodes[index], { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.06, ease: 'power2.out' }, 0);
         reveal.to(commandCharNodes[index], { autoAlpha: 1, duration: 0.008, stagger: 0.006, ease: 'none' }, 0.12);
-        reveal.fromTo(resultNodes[index], { autoAlpha: 0, y: 5 }, { autoAlpha: 1, y: 0, duration: 0.18 }, 0.38);
+        gsap.set(resultNodes[index], { autoAlpha: 1, y: 0 });
       });
       panels.forEach((panel) => panel.setAttribute('aria-hidden', 'false'));
       const activeObserver = new IntersectionObserver((entries) => {
